@@ -1,0 +1,26 @@
+{% extends 'home/base.html' %}
+{% load static %}
+{% block title %}Instrukcja obsługi{% endblock %}
+
+{% block content %}
+<section>
+    <h1>Instrukcja obsługi</h1>
+    <ol>
+        <div>
+            <li>Wybierz algorytm z głównego menu, który chcesz przetestować</li>
+            <img src="{% static 'images/ins1.png' %}" alt="Krok 1" width="600">
+        </div>
+        <div>
+            <li>Dobierz parametry do procesu optymalizacji, funkcje testowe i/lub zmień algorytm, na którym będziesz przeprowadzać testy</li>
+            <img src="{% static 'images/ins2.png' %}" alt="Krok 2" width="600">
+        </div>
+        <div>
+            <li>Naciśnij start, jeśli chcesz przerwać proces, naciśnij stop. W celu wznowienia działania naciśnij resume.</li>
+        </div>
+        <div>
+            <li>Poczekaj aż system wygeneruje raport z procesu optymalizacji</li>
+            <img src="{% static 'images/ins3.png' %}" alt="Krok 3" width="600">
+        </div>
+    </ol>
+</section>
+{% endblock %}

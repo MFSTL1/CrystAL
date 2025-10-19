@@ -1,0 +1,77 @@
+{% extends 'home/base.html' %}
+
+{% block content %}
+<h1>Konfiguruj {{ algorithm_name }}</h1>
+<form method="POST">
+    {% csrf_token %}
+    <div class="form-group">
+    <label>Algorithm</label>
+    <div>
+        <input type="checkbox" id="algorithm_crystal" name="algorithm_name" value="Crystal">
+        <label for="algorithm_crystal">Crystal</label>
+    </div>
+    <div>
+        <input type="checkbox" id="algorithm_gt" name="algorithm_name" value="Gt">
+        <label for="algorithm_gt">Gt</label>
+    </div>
+    </div>
+    <div class="form-group">
+        <label for="param1">Rozmiar populacji</label>
+        <input type="text" class="form-control" id="param1" name="param1" placeholder="Enter quantity of testing group">
+    </div>
+    <div class="form-group">
+        <label for="param2">Liczba wymiarów</label>
+        <input type="text" class="form-control" id="param2" name="param2" placeholder="Enter dimensions">
+    </div>
+    <div class="form-group">
+        <label for="param3">Dolny zakres zmiennych</label>
+        <input type="text" class="form-control" id="param3" name="param3" placeholder="Enter lower bound">
+    </div>
+    <div class="form-group">
+        <label for="param4">Górny zakres zmiennych</label>
+        <input type="text" class="form-control" id="param4" name="param4" placeholder="Enter upper bound">
+    </div>
+    <div class="form-group">
+        <label for="param5">Liczba iteracji</label>
+        <input type="text" class="form-control" id="param5" name="param5" placeholder="Enter number of iterations">
+    </div>
+
+    <div class="form-group">
+    <label>Test Function</label>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="function1" name="test_function" value="function1">
+        <label class="form-check-label" for="function1">Rastrigin</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="function2" name="test_function" value="function2">
+        <label class="form-check-label" for="function2">Himmelbau</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="function3" name="test_function" value="function3">
+        <label class="form-check-label" for="function3">Bukin</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="function4" name="test_function" value="function4">
+        <label class="form-check-label" for="function4">Beale</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="function5" name="test_function" value="function5">
+        <label class="form-check-label" for="function5">Sphere</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="function6" name="test_function" value="function6">
+        <label class="form-check-label" for="function6">Rosenbrock</label>
+    </div>
+    </div>
+    <br>
+    <div class="form-group">
+        <button type="submit" name="action" value="start" class="btn btn-primary">Start</button>
+        <button type="submit" name="action" value="stop" class="btn btn-danger">Stop</button>
+        <button type="submit" name="action" value="resume" class="btn btn-warning">Resume</button>
+    </div>
+</form>
+
+{% if result %}
+    <h3>Result: {{ result }}</h3>
+{% endif %}
+{% endblock %}

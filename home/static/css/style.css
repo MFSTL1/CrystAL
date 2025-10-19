@@ -1,0 +1,47 @@
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.hello{
+    text-align: center;
+}
+
+.form-group{
+    width: 10%;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+    margin: 20px; !important;
+    padding: 0;
+}
+
+h1 {
+    color: #333;
+}
+
+section {
+    margin: 20px; !important;
+}
+
+main {
+    flex: 1;
+    margin-left: 20px; !important;
+}
+
+footer {
+    text-align: center;
+    padding: 1em 0;
+    background-color: #ddd;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
